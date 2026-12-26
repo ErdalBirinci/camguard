@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="CamGuard — Intelligent Webcam Monitoring and Recovery">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset="0.55" stop-color="#0a1322"/>
+      <stop offset="1" stop-color="#07101d"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="18" fill="url(#grid)"/>
+  <circle cx="950" cy="150" r="300" fill="url(#glow1)"/>
+  <circle cx="1130" cy="30" r="220" fill="url(#glow2)"/>
+
+  <!-- lens / orbit artwork -->
+  <g transform="translate(940 150)" opacity="0.95">
+    <ellipse rx="175" ry="62" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.65" transform="rotate(-24)"/>
+    <ellipse rx="132" ry="46" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.9" transform="rotate(22)"/>
+    <polygon points="0,-92 80,-46 80,46 0,92 -80,46 -80,-46" fill="#0e7490" fill-opacity="0.55" stroke="#38bdf8" stroke-width="2"/>
+    <polygon points="0,-64 56,-32 56,32 0,64 -56,32 -56,-32" fill="none" stroke="#67e8f9" stroke-width="1.5" opacity="0.8"/>
+    <circle r="15" fill="#22d3ee" opacity="0.9"/>
+    <circle cx="132" cy="0" r="6" fill="#5eead4"/>
+    <circle cx="-118" cy="22" r="5" fill="#a78bfa"/>
+    <circle cx="96" cy="-52" r="4" fill="#67e8f9"/>
+    <circle cx="-70" cy="-74" r="4" fill="#f472b6" opacity="0.8"/>
+  </g>
+
+  <!-- logo mark -->
+  <g transform="translate(64 78)">
+    <rect width="76" height="76" rx="20" fill="#0b1a2a" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M38 14 17 23v17c0 12 8.5 20.7 21 24 12.5-3.3 21-12 21-24V23z" fill="none" stroke="url(#grad)" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="m29 40 6 6 12-13" fill="none" stroke="#5eead4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="160" y="128" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="62" font-weight="800" fill="#f8fafc" letter-spacing="-1.5">CamGuard</text>
+  <text x="162" y="170" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="url(#grad)" letter-spacing="0.2">Intelligent Webcam Monitoring &amp; Recovery</text>
+  <text x="162" y="204" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8">Watches your Insta360 Link 2 and network · collects evidence · recovers the camera safely</text>
+
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="162" y="226" width="128" height="32" rx="16" fill="#0e7490" fill-opacity="0.28" stroke="#22d3ee" stroke-opacity="0.55"/>
+    <text x="226" y="247" fill="#a5f3fc" text-anchor="middle">Windows 10 / 11</text>
+    <rect x="302" y="226" width="132" height="32" rx="16" fill="#065f46" fill-opacity="0.35" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="368" y="247" fill="#a7f3d0" text-anchor="middle">Local-first · Private</text>
+    <rect x="446" y="226" width="92" height="32" rx="16" fill="#4c1d95" fill-opacity="0.35" stroke="#a78bfa" stroke-opacity="0.55"/>
+    <text x="492" y="247" fill="#ddd6fe" text-anchor="middle">Free &amp; Open</text>
+  </g>
+</svg>

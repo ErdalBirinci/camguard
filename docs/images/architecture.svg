@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-label="CamGuard architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a12"/>
+      <stop offset="1" stop-color="#0a1322"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#22d3ee"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .h { font-size: 16px; font-weight: 700; }
+      .s { font-size: 12.5px; fill: #94a3b8; }
+      .l { font-size: 11px; fill: #67e8f9; letter-spacing: 1px; font-weight: 700; }
+      .box { fill: #0d1626; stroke: #1e293b; stroke-width: 1.5; }
+      .wire { stroke: #64748b; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .wirec { stroke: #22d3ee; stroke-width: 1.8; fill: none; marker-end: url(#arrowCyan); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="740" rx="20" fill="url(#bg)"/>
+  <text x="600" y="46" class="t h" font-size="24" text-anchor="middle">CamGuard architecture</text>
+  <text x="600" y="72" class="t s" text-anchor="middle">One local Windows process: React UI inside Tauri (Rust) + SQLite. No cloud, no account.</text>
+
+  <!-- Layer 1: UI -->
+  <rect x="60" y="100" width="1080" height="96" rx="14" class="box" stroke="#22d3ee" stroke-opacity="0.45"/>
+  <text x="82" y="126" class="t l">TAURI SHELL · REACT + TYPESCRIPT</text>
+  <g class="t">
+    <rect x="82" y="138" width="148" height="40" rx="9" fill="#0e1c2e" stroke="#164e63"/><text x="156" y="163" text-anchor="middle" font-size="13">Dashboard</text>
+    <rect x="242" y="138" width="148" height="40" rx="9" fill="#0e1c2e" stroke="#164e63"/><text x="316" y="163" text-anchor="middle" font-size="13">Camera</text>
+    <rect x="402" y="138" width="148" height="40" rx="9" fill="#0e1c2e" stroke="#164e63"/><text x="476" y="163" text-anchor="middle" font-size="13">Network</text>
+    <rect x="562" y="138" width="148" height="40" rx="9" fill="#0e1c2e" stroke="#164e63"/><text x="636" y="163" text-anchor="middle" font-size="13">Meeting</text>
+    <rect x="722" y="138" width="168" height="40" rx="9" fill="#0e1c2e" stroke="#164e63"/><text x="806" y="163" text-anchor="middle" font-size="13">Recovery Center</text>
+    <rect x="902" y="138" width="220" height="40" rx="9" fill="#0e1c2e" stroke="#164e63"/><text x="1012" y="163" text-anchor="middle" font-size="13">Incidents · Reports · Settings</text>
+  </g>
+  <text x="82" y="192" class="t s">Thin Tauri commands: snapshot, settings, incident actions, exports, speed test (manual only)</text>
+
+  <!-- Layer 2: Runtime -->
+  <rect x="60" y="222" width="530" height="100" rx="14" class="box" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="82" y="248" class="t l" fill="#c4b5fd">MONITORING RUNTIME (TOKIO)</text>
+  <text x="82" y="272" class="t" font-size="13.5">Main loop (250 ms) · camera poll · process and resource sampling</text>
+  <text x="82" y="294" class="t s">Device-change hints · safe single-frame stream verification · OS event log polling</text>
+  <text x="82" y="312" class="t s">Executes recovery actions, sends notifications, refreshes tray tooltip</text>
+
+  <rect x="610" y="222" width="530" height="100" rx="14" class="box" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="632" y="248" class="t l" fill="#c4b5fd">NETWORK LOOP (TOKIO)</text>
+  <text x="632" y="272" class="t" font-size="13.5">Every interval: 4 ICMP probes per target + gateway, DNS, TCP, HTTPS 204</text>
+  <text x="632" y="294" class="t s">Never runs while paused · never runs an automatic bandwidth test</text>
+  <text x="632" y="312" class="t s">Feeds one NetworkSample per cycle into the engine</text>
+
+  <path d="M300 196 V216" class="wirec"/>
+  <path d="M900 196 V216" class="wirec"/>
+
+  <!-- Layer 3: Engine -->
+  <rect x="60" y="352" width="1080" height="186" rx="14" fill="#0c1930" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.6"/>
+  <text x="82" y="380" class="t l">ENGINE · ONE STATE MACHINE, ONE SQLITE TRANSACTION BOUNDARY</text>
+  <g class="t">
+    <rect x="82" y="396" width="236" height="118" rx="11" fill="#0f1f33" stroke="#164e63"/>
+    <text x="98" y="422" class="t h" font-size="14">Camera &amp; stream state</text>
+    <text x="98" y="446" class="t s">present · in-use · verified</text>
+    <text x="98" y="464" class="t s">debounced disconnect detection</text>
+    <text x="98" y="482" class="t s">status vocabulary + labels</text>
+
+    <rect x="334" y="396" width="236" height="118" rx="11" fill="#0f1f33" stroke="#164e63"/>
+    <text x="350" y="422" class="t h" font-size="14">Network assessment</text>
+    <text x="350" y="446" class="t s">3-sample quality window</text>
+    <text x="350" y="464" class="t s">loss · latency · jitter averages</text>
+    <text x="350" y="482" class="t s">outage tracking, thresholds</text>
+
+    <rect x="586" y="396" width="256" height="118" rx="11" fill="#0f1f33" stroke="#164e63"/>
+    <text x="602" y="422" class="t h" font-size="14">Correlation &amp; recovery</text>
+    <text x="602" y="446" class="t s">evidence factors with confidence</text>
+    <text x="602" y="464" class="t s">levels 1–3, cooldown, retry limit</text>
+    <text x="602" y="482" class="t s">meeting-safe and camera-in-use rules</text>
+
+    <rect x="858" y="396" width="262" height="118" rx="11" fill="#0f1f33" stroke="#164e63"/>
+    <text x="874" y="422" class="t h" font-size="14">Incidents &amp; reporting</text>
+    <text x="874" y="446" class="t s">events, attempts, snapshots</text>
+    <text x="874" y="464" class="t s">Markdown report · CSV / JSON export</text>
+    <text x="874" y="482" class="t s">retention pruning every 30 min</text>
+  </g>
+  <path d="M300 322 V346" class="wirec"/>
+  <path d="M900 322 V346" class="wirec"/>
+
+  <!-- Layer 4: Windows integration + storage + outputs -->
+  <rect x="60" y="562" width="720" height="150" rx="14" class="box" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="82" y="588" class="t l" fill="#6ee7b7">WINDOWS INTEGRATION · LOCAL ONLY</text>
+  <g class="t" font-size="12.5">
+    <rect x="82" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="161" y="628" text-anchor="middle">SetupAPI · RegisterDeviceNotification</text>
+    <rect x="250" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="329" y="628" text-anchor="middle">Media Foundation (1 frame)</text>
+    <rect x="418" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="497" y="628" text-anchor="middle">Kernel-PnP Event Log</text>
+    <rect x="586" y="602" width="172" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="672" y="628" text-anchor="middle">Netinfo · ICMP · DNS · HTTPS</text>
+    <text x="82" y="670" class="t s">Process list (controller, meeting apps) · camera-in-use detection · resource counters (CPU / RAM)</text>
+    <text x="82" y="692" class="t s">ConsentStore and pnputil-backed device reset (admin + explicit confirmation only)</text>
+  </g>
+
+  <rect x="810" y="562" width="150" height="150" rx="14" class="box" stroke="#67e8f9" stroke-opacity="0.45"/>
+  <text x="885" y="588" class="t l" text-anchor="middle">STORAGE</text>
+  <text x="885" y="620" class="t" font-size="13" text-anchor="middle">SQLite</text>
+  <text x="885" y="642" class="t s" text-anchor="middle">camguard.db</text>
+  <text x="885" y="664" class="t s" text-anchor="middle">%APPDATA%</text>
+  <text x="885" y="686" class="t s" text-anchor="middle">local only</text>
+
+  <rect x="980" y="562" width="160" height="150" rx="14" class="box" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="1060" y="588" class="t l" text-anchor="middle" fill="#fcd34d">OUTPUTS</text>
+  <text x="1060" y="620" class="t s" text-anchor="middle">Tray tooltip + menu</text>
+  <text x="1060" y="642" class="t s" text-anchor="middle">Windows toasts</text>
+  <text x="1060" y="664" class="t s" text-anchor="middle">Incident report</text>
+  <text x="1060" y="686" class="t s" text-anchor="middle">Exports</text>
+
+  <path d="M420 538 V556" class="wire"/>
+  <path d="M885 538 V556" class="wire"/>
+  <path d="M1060 538 V556" class="wire"/>
+</svg>

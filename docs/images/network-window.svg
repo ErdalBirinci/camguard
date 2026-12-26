@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Network quality window diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a12"/>
+      <stop offset="1" stop-color="#0a1322"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#64748b"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .h { font-size: 15px; font-weight: 700; }
+      .s { font-size: 12px; fill: #94a3b8; }
+      .mono { font-family: Consolas, 'Cascadia Code', monospace; font-size: 12px; }
+      .wire { stroke: #64748b; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="520" rx="20" fill="url(#bg)"/>
+  <text x="600" y="44" class="t h" font-size="24" text-anchor="middle">Network quality: a 3-measurement window</text>
+  <text x="600" y="70" class="t s" text-anchor="middle">Each cycle sends 4 ICMP probes per internet target. Loss, latency and jitter are averaged over the last 3 cycles.</text>
+
+  <!-- cycle boxes -->
+  <g>
+    <rect x="70" y="110" width="200" height="108" rx="12" fill="#0b1f1b" stroke="#065f46"/>
+    <text x="88" y="138" class="t h" fill="#6ee7b7">Cycle 1 · healthy</text>
+    <text x="88" y="162" class="t mono">loss 0 % · 22 ms</text>
+    <text x="88" y="184" class="t mono">jitter 3 ms</text>
+    <text x="88" y="206" class="t s">window [0]</text>
+
+    <rect x="300" y="110" width="200" height="108" rx="12" fill="#0b1f1b" stroke="#065f46"/>
+    <text x="318" y="138" class="t h" fill="#6ee7b7">Cycle 2 · healthy</text>
+    <text x="318" y="162" class="t mono">loss 0 % · 24 ms</text>
+    <text x="318" y="184" class="t mono">jitter 4 ms</text>
+    <text x="318" y="206" class="t s">window [0, 0]</text>
+
+    <rect x="530" y="110" width="200" height="108" rx="12" fill="#1f1a0b" stroke="#b45309"/>
+    <text x="548" y="138" class="t h" fill="#fcd34d">Cycle 3 · 1 ping lost</text>
+    <text x="548" y="162" class="t mono">loss 12.5 % · 24 ms</text>
+    <text x="548" y="184" class="t mono">jitter 4 ms</text>
+    <text x="548" y="206" class="t s">window [0, 0, 12.5]</text>
+
+    <rect x="760" y="110" width="200" height="108" rx="12" fill="#1f1a0b" stroke="#b45309"/>
+    <text x="778" y="138" class="t h" fill="#fcd34d">Cycle 4 · 1 ping lost</text>
+    <text x="778" y="162" class="t mono">loss 12.5 % · 24 ms</text>
+    <text x="778" y="184" class="t mono">jitter 4 ms</text>
+    <text x="778" y="206" class="t s">window [0, 12.5, 12.5]</text>
+  </g>
+
+  <!-- verdicts -->
+  <rect x="100" y="280" width="420" height="120" rx="12" fill="#0d1626" stroke="#22d3ee" stroke-opacity="0.45"/>
+  <text x="120" y="310" class="t h" fill="#a5f3fc">After cycle 3 → Warning (no toast)</text>
+  <text x="120" y="336" class="t s">Average loss = 12.5 / 3 = 4.2 % · latency 23 ms · jitter 3.7 ms</text>
+  <text x="120" y="358" class="t s">Shown in the UI and logged as “Network quality warning”.</text>
+  <text x="120" y="380" class="t s">One lost ping never raises a Critical alarm or a notification.</text>
+
+  <rect x="640" y="280" width="460" height="120" rx="12" fill="#1f1410" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text x="660" y="310" class="t h" fill="#fcd34d">After cycle 4 → Critical + one notification</text>
+  <text x="660" y="336" class="t s">Average loss = 25 / 3 = 8.3 % (threshold 5 %) · window is full</text>
+  <text x="660" y="358" class="t s">Logged as Critical network instability, toast sent once, then</text>
+  <text x="660" y="380" class="t s">deduplicated by the notification window (default 120 s).</text>
+
+  <path d="M170 218 V274" class="wire"/>
+  <path d="M870 218 V274" class="wire"/>
+
+  <!-- notes -->
+  <rect x="70" y="430" width="1060" height="62" rx="12" fill="#0b1220" stroke="#1e293b"/>
+  <text x="90" y="456" class="t s">• Internet outage and gateway failure are different: they are detected directly from reachability checks and reported without waiting for the quality window.</text>
+  <text x="90" y="476" class="t s">• The window is cleared on pause or when the gateway/internet stops answering, so old readings cannot hide a new problem.</text>
+</svg>
