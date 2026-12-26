@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CamGuard — Your webcam should never silently fail</title>
+    <meta
+      name="description"
+      content="CamGuard watches your Insta360 Link 2 webcam and your network, collects evidence and recovers the camera safely. Local-first, private and free for Windows 10 and 11."
+    />
+    <meta property="og:title" content="CamGuard — Webcam monitoring and recovery" />
+    <meta
+      property="og:description"
+      content="Watches your webcam and network, collects evidence and recovers the camera safely. Local-first, private, free."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/icon-256.png" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-aurora" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="CamGuard home">
+        <img src="assets/icon-256.png" alt="" width="34" height="34" />
+        <span>CamGuard</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#control">Control room</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-link" href="https://github.com/ErdalBirinci/camguard" target="_blank" rel="noopener" aria-label="CamGuard on GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a class="btn btn-small" href="#download">Download</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="pill"><span class="dot"></span> Windows 10 &amp; 11 · Local-first · Free</span>
+          <h1>
+            Your webcam should<br />
+            never <span class="grad">silently fail.</span>
+          </h1>
+          <p class="lead">
+            CamGuard watches your Insta360 Link 2 and your network around the clock. When the camera drops, it
+            collects evidence, recovers the camera safely and tells you what happened.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/ErdalBirinci/camguard/releases/latest/download/CamGuard_0.1.0_x64-setup.exe">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ErdalBirinci/camguard" target="_blank" rel="noopener">
+              View source
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <p class="meta">v0.1.0 · 4.5 MB installer · No account · No cloud</p>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <canvas id="scene"></canvas>
+          <div class="hud hud-cam">
+            <span class="hud-dot green"></span>
+            <div>
+              <small>Camera</small>
+              <strong>Insta360 Link 2</strong>
+              <span>connected · stream verified</span>
+            </div>
+          </div>
+          <div class="hud hud-net">
+            <span class="hud-dot cyan"></span>
+            <div>
+              <small>Network</small>
+              <strong>Awaiting sample</strong>
+              <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="hud hud-rec">
+            <span class="hud-dot violet"></span>
+            <div>
+              <small>Recovery</small>
+              <strong>Standing by</strong>
+              <span>meeting-safe policy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats reveal">
+        <div><strong>0</strong><span>frames or audio stored</span></div>
+        <div><strong>0</strong><span>cloud accounts</span></div>
+        <div><strong>0</strong><span>telemetry sent</span></div>
+        <div><strong>24/7</strong><span>local monitoring</span></div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features">
+        <div class="section-head reveal">
+          <span class="eyebrow">What it does</span>
+          <h2>Quiet when things work.<br /><span class="grad">Decisive when they don't.</span></h2>
+          <p>Six systems work together locally on your PC. No account, no cloud, no background video recording.</p>
+        </div>
+        <div class="cards">
+          <article class="card tilt reveal">
+            <div class="card-icon teal">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H2z"/><path d="m17 10 5-3v10l-5-3"/><circle cx="8" cy="12" r="2"/></svg>
+            </div>
+            <h3>Camera watchdog</h3>
+            <p>Lists Windows capture devices, follows Insta360 Link 2 arrival and removal, and verifies the stream by reading a single frame only when the camera is free.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card-icon cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M7.5 14a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="15" r="1.6"/><path d="M12 17v4"/></svg>
+            </div>
+            <h3>Network diagnostics</h3>
+            <p>Latency, jitter, packet loss, DNS and HTTPS health, averaged over a short window so one lost ping never raises an alarm. No automatic speed tests.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card-icon violet">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Evidence-based history</h3>
+            <p>Every event is stored with a UTC timestamp, component and severity. Incident reports show factors with confidence and never claim an unproven cause.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card-icon green">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+            </div>
+            <h3>Safe auto-recovery</h3>
+            <p>Passive wait, re-enumeration, then a controlled Controller restart. Advanced device reset needs your confirmation and administrator rights, with cooldown and retry limits.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card-icon amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/><circle cx="8" cy="12" r="1.5"/></svg>
+            </div>
+            <h3>Meeting-safe by design</h3>
+            <p>When a meeting app is using the camera, CamGuard never opens a second capture session and never restarts the Controller under you. You stay in the call.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card-icon pink">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.9 4.9 2.8 2.8"/><path d="m16.3 16.3 2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.9 19.1 2.8-2.8"/><path d="m16.3 7.7 2.8-2.8"/></svg>
+            </div>
+            <h3>Tray, toasts and reports</h3>
+            <p>A live tray tooltip, Windows notifications, incident timeline, CSV and JSON export, and Markdown diagnostic reports you can share with IT.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- HOW -->
+      <section class="section" id="how">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From silent drop to <span class="grad">verified recovery.</span></h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Detect</h3>
+              <p>Windows device notifications and a light polling fallback confirm that the camera disappeared or stopped delivering frames.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Collect evidence</h3>
+              <p>CamGuard links the camera, network, Controller and resource context around the failure. Correlation is shown as association, not proven cause.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Recover</h3>
+              <p>Passive wait, re-check, Controller restart. Each step is bounded by cooldown, maximum attempts and meeting-safe rules.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Verify and report</h3>
+              <p>A returned device is marked recovered only after the stream delivers a frame. A report records what happened and how it ended.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- CONTROL ROOM MOCK -->
+      <section class="section" id="control">
+        <div class="section-head reveal">
+          <span class="eyebrow">Control room</span>
+          <h2>One calm window for <span class="grad">your camera and network.</span></h2>
+        </div>
+        <div class="mock-wrap reveal">
+          <div class="mock">
+            <div class="mock-top">
+              <img src="assets/icon-256.png" alt="" width="22" height="22" />
+              <span>CamGuard</span>
+              <span class="mock-tab active">Dashboard</span>
+              <span class="mock-tab">Camera</span>
+              <span class="mock-tab">Network</span>
+              <span class="mock-tab">Recovery</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-badges">
+                <span class="badge green"><i></i>Camera: Insta360 Link 2 connected · stream verified</span>
+                <span class="badge cyan"><i></i>Network: Network stable</span>
+              </div>
+              <div class="mock-grid">
+                <div class="mock-card">
+                  <h4>Camera status</h4>
+                  <div class="mock-row"><span>Device available</span><strong>Yes</strong></div>
+                  <div class="mock-row"><span>Stream verification</span><strong>Verified</strong></div>
+                  <div class="mock-row"><span>Controller</span><strong>Running</strong></div>
+                  <div class="mock-status"><span class="dot green"></span> Healthy</div>
+                </div>
+                <div class="mock-card">
+                  <h4>Network latency &amp; jitter</h4>
+                  <svg class="spark" viewBox="0 0 300 96" role="img" aria-label="Latency trend chart">
+                    <defs>
+                      <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#22d3ee" stop-opacity=".45" />
+                        <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path class="spark-area" d="M0,70 L25,64 L50,68 L75,52 L100,60 L125,44 L150,50 L175,34 L200,46 L225,38 L250,42 L275,26 L300,32 L300,96 L0,96 Z" fill="url(#sparkFill)" />
+                    <path class="spark-line" d="M0,70 L25,64 L50,68 L75,52 L100,60 L125,44 L150,50 L175,34 L200,46 L225,38 L250,42 L275,26 L300,32" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+                  </svg>
+                  <div class="mock-row"><span>Latency</span><strong>24 ms</strong></div>
+                  <div class="mock-row"><span>Packet loss</span><strong>0 %</strong></div>
+                </div>
+                <div class="mock-card wide">
+                  <h4>Incident timeline</h4>
+                  <div class="timeline">
+                    <span class="tl-dot"></span>
+                    <div><strong>Camera disconnected</strong><small>Windows reported device removal</small></div>
+                    <span class="tl-tag warn">Detected</span>
+                  </div>
+                  <div class="timeline">
+                    <span class="tl-dot"></span>
+                    <div><strong>Controller restarted</strong><small>Controlled restart completed</small></div>
+                    <span class="tl-tag info">Recovery</span>
+                  </div>
+                  <div class="timeline">
+                    <span class="tl-dot"></span>
+                    <div><strong>Stream verified</strong><small>A frame was delivered</small></div>
+                    <span class="tl-tag ok">Recovered</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIVACY -->
+      <section class="section privacy" id="privacy">
+        <div class="privacy-card reveal">
+          <div>
+            <span class="eyebrow">Privacy first</span>
+            <h2>It watches the camera.<br /><span class="grad">It never watches you.</span></h2>
+            <p>
+              CamGuard is not a recorder, not a viewer and not a cloud service. Everything stays on your computer, in a
+              local SQLite database you can inspect or delete at any time.
+            </p>
+            <ul class="checks">
+              <li>No webcam images, video or microphone audio are stored</li>
+              <li>No account, no cloud backend, no telemetry</li>
+              <li>No second capture session while an app uses the camera</li>
+              <li>Advanced recovery always asks for your confirmation</li>
+              <li>Retention and exports are under your control</li>
+            </ul>
+          </div>
+          <div class="shield3d" aria-hidden="true">
+            <div class="shield-ring"></div>
+            <div class="shield-core">
+              <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD -->
+      <section class="section" id="download">
+        <div class="download-card reveal">
+          <div class="dl-glow" aria-hidden="true"></div>
+          <span class="eyebrow">Get CamGuard</span>
+          <h2>Protect your next meeting.</h2>
+          <p>Free and open source for Windows 10 and 11 (x64). Install for your user only, no administrator rights needed.</p>
+          <div class="cta-row center">
+            <a class="btn btn-primary btn-large" href="https://github.com/ErdalBirinci/camguard/releases/latest/download/CamGuard_0.1.0_x64-setup.exe">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download CamGuard 0.1.0
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ErdalBirinci/camguard/releases" target="_blank" rel="noopener">All releases</a>
+          </div>
+          <div class="dl-facts">
+            <span>Windows 10 / 11 x64</span>
+            <span>4.5 MB installer</span>
+            <span>WebView2 runtime</span>
+            <span class="muted">Unsigned build: if SmartScreen appears, choose “More info” → “Run anyway”.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <img src="assets/icon-256.png" alt="" width="26" height="26" />
+        <span>CamGuard</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ErdalBirinci/camguard" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ErdalBirinci/camguard/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ErdalBirinci/camguard/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
+        <a href="https://github.com/ErdalBirinci/camguard/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <p class="footer-note">Local-first webcam monitoring and recovery. Built with Tauri, Rust and React.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

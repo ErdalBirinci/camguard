@@ -2,6 +2,8 @@
 
 **Intelligent Webcam Monitoring & Recovery**
 
+[Website](https://erdalbirinci.github.io/camguard/) · [Download for Windows](https://github.com/ErdalBirinci/camguard/releases/latest) · [Releases](https://github.com/ErdalBirinci/camguard/releases)
+
 CamGuard is a local-first Windows desktop application that watches webcams (built and tuned for the
 Insta360 Link 2), measures network stability (reference link: DNA Finland 5G, 300 Mbps), correlates
 camera failures with Windows and network events, and recovers camera availability whenever that can
