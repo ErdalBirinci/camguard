@@ -60,8 +60,8 @@
   <text x="660" y="358" class="t s">Logged as Critical network instability, toast sent once, then</text>
   <text x="660" y="380" class="t s">deduplicated by the notification window (default 120 s).</text>
 
-  <path d="M170 218 V274" class="wire"/>
-  <path d="M870 218 V274" class="wire"/>
+  <path d="M630 218 V246 H310 V274" class="wire"/>
+  <path d="M860 218 V274" class="wire"/>
 
   <!-- notes -->
   <rect x="70" y="430" width="1060" height="62" rx="12" fill="#0b1220" stroke="#1e293b"/>

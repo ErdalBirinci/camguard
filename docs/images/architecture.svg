@@ -89,7 +89,7 @@
   <rect x="60" y="562" width="720" height="150" rx="14" class="box" stroke="#34d399" stroke-opacity="0.45"/>
   <text x="82" y="588" class="t l" fill="#6ee7b7">WINDOWS INTEGRATION · LOCAL ONLY</text>
   <g class="t" font-size="12.5">
-    <rect x="82" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="161" y="628" text-anchor="middle">SetupAPI · RegisterDeviceNotification</text>
+    <rect x="82" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="161" y="628" text-anchor="middle">SetupAPI device events</text>
     <rect x="250" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="329" y="628" text-anchor="middle">Media Foundation (1 frame)</text>
     <rect x="418" y="602" width="158" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="497" y="628" text-anchor="middle">Kernel-PnP Event Log</text>
     <rect x="586" y="602" width="172" height="42" rx="9" fill="#0b1f1b" stroke="#065f46"/><text x="672" y="628" text-anchor="middle">Netinfo · ICMP · DNS · HTTPS</text>
