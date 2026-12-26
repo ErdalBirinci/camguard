@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a26"/>
+      <stop offset="1" stop-color="#070b10"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="208" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="208" fill="none" stroke="#1c2a3c" stroke-width="10"/>
+  <!-- shield -->
+  <path d="M512 148 L780 238 V480 C780 668 660 800 512 868 C364 800 244 668 244 480 V238 Z"
+        fill="#0e1a29" stroke="url(#accent)" stroke-width="30" stroke-linejoin="round"/>
+  <!-- webcam lens -->
+  <circle cx="512" cy="446" r="150" fill="none" stroke="url(#accent)" stroke-width="26"/>
+  <circle cx="512" cy="446" r="72" fill="url(#accent)"/>
+  <circle cx="512" cy="446" r="26" fill="#0b1118"/>
+  <!-- pulse line -->
+  <path d="M330 652 H420 L456 596 L500 716 L548 580 L590 652 H694"
+        fill="none" stroke="#e8eef5" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

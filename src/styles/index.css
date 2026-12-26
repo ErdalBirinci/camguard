@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base-950: #070b10;
+  --color-base-900: #0b1118;
+  --color-base-850: #0f1620;
+  --color-base-800: #131c28;
+  --color-base-700: #1c2837;
+  --color-base-600: #2a3a4e;
+  --color-ink-100: #e8eef5;
+  --color-ink-200: #c3d0de;
+  --color-ink-300: #93a4b8;
+  --color-ink-400: #6c7f95;
+  --color-ink-500: #4b5d72;
+
+  --color-accent-300: #7dd3fc;
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #0ea5e9;
+  --color-accent-600: #0284c7;
+
+  --color-ok-400: #34d399;
+  --color-ok-500: #10b981;
+  --color-warn-400: #fbbf24;
+  --color-warn-500: #f59e0b;
+  --color-crit-400: #fb7185;
+  --color-crit-500: #f43f5e;
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Inter", sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-pulse-soft: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-base-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.selectable {
+  user-select: text;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-base-600);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Focus ring consistent across controls */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-400);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent-400);
+}
+
+.recharts-cartesian-axis-tick text {
+  fill: var(--color-ink-400);
+  font-size: 11px;
+}
+.recharts-legend-item-text {
+  color: var(--color-ink-300) !important;
+  font-size: 12px;
+}
+.recharts-default-tooltip {
+  border-radius: 8px !important;
+}
